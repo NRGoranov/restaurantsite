@@ -1,0 +1,15 @@
+export interface MenuItem {
+  id: string
+  name: string
+  description: string
+  price: string
+  image: string
+  dietary?: string[]
+}
+
+export interface MenuCategory {
+  id: string
+  name: string
+  description: string
+  items: MenuItem[]
+}
