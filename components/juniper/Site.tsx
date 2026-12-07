@@ -2,12 +2,13 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import { SmoothScroll } from './SmoothScroll'
 import { createContext,useContext,useEffect,useRef,useState,type ReactNode } from 'react'
 import { ArrowUpRight, ArrowRight, ArrowLeft, Menu as MenuIcon, X, Check, CalendarDays, MessageCircle, ChevronDown } from 'lucide-react'
 
 const photos = {
   room:'https://images.unsplash.com/photo-1414235077428-338989a2e8c0',
-  table:'https://images.unsplash.com/photo-1519167758481-83f29da8c9c0',
+  table:'https://images.unsplash.com/photo-1533777857889-4be7c70b33f7',
   food:'https://images.unsplash.com/photo-1559847844-5315695dadae',
   pasta:'https://images.unsplash.com/photo-1645112411341-6c4fd023714a',
   burrata:'https://images.unsplash.com/photo-1608897013039-887f21d8c804',
@@ -18,7 +19,9 @@ type Lang='en'|'bg'
 const Locale=createContext<{lang:Lang;setLang:(v:Lang)=>void}>({lang:'en',setLang:()=>{}})
 function useText(){const {lang}=useContext(Locale);return (en:string,bg:string)=>lang==='bg'?bg:en}
 function Photo({src,alt,priority=false,sizes='(max-width: 760px) 100vw, 55vw'}:{src:string;alt:string;priority?:boolean;sizes?:string}){
- return <Image src={src+'?auto=format&fit=crop&w=1600&q=85'} alt={alt} fill sizes={sizes} priority={priority} className="photo-image"/>
+ const [failed,setFailed]=useState(false)
+ useEffect(()=>setFailed(false),[src])
+ return <Image src={(failed?photos.room:src)+'?auto=format&fit=crop&w=1600&q=85'} alt={failed?'Illustrative restaurant dining room':alt} fill sizes={sizes} priority={priority} className="photo-image" onError={()=>{if(!failed&&src!==photos.room)setFailed(true)}}/>
 }
 function Mark(){return <svg viewBox="0 0 42 46" width="32" height="36" fill="none" aria-hidden="true"><path d="M21 43V4M21 31 8 19M21 25 34 13M21 16 12 7M21 37 35 26" stroke="currentColor" strokeWidth="1.3"/><path d="M8 19c-6-2-7-8-6-12 6 1 11 5 6 12ZM34 13c6-1 7-6 6-10-6 1-10 5-6 10ZM12 7C7 8 5 3 6 1c5 0 7 3 6 6ZM35 26c6-1 6-6 5-9-6 2-9 5-5 9Z" stroke="currentColor" strokeWidth="1.1"/></svg>}
 export function SiteShell({children}:{children:ReactNode}){
@@ -30,6 +33,7 @@ export function SiteShell({children}:{children:ReactNode}){
  const t=(en:string,bg:string)=>lang==='bg'?bg:en
  const nav=[['/menu',t('Menu','Меню')],['/gallery',t('Our space','Нашето място')],['/contact',t('Contact','Контакт')]]
  return <Locale.Provider value={{lang,setLang}}>
+  <SmoothScroll>
   <a className="skip" href="#main">{t('Skip to content','Към съдържанието')}</a>
   <div className="demo-strip">{t('JUNIPER KITCHEN · A FICTIONAL RESTAURANT CONCEPT BY NRG','JUNIPER KITCHEN · ДЕМОНСТРАЦИОННА КОНЦЕПЦИЯ НА NRG')}</div>
   <header className="site-header"><div className="nav-wrap">
@@ -43,6 +47,7 @@ export function SiteShell({children}:{children:ReactNode}){
   </div></header>
   <main id="main">{children}</main>
   <footer className="footer"><div className="footer-grid wrap"><div><Link href="/" className="brand footer-brand"><Mark/><span>JUNIPER<small>K I T C H E N</small></span></Link><p>{t('Good food. Unhurried evenings. A place to belong.','Добра храна. Спокойни вечери. Място за споделени моменти.')}</p></div><div><span className="eyebrow">{t('Explore','Открийте')}</span>{nav.map(([href,label])=><Link key={href} href={href}>{label}</Link>)}<Link href="/reservation">{t('Reservations','Резервации')}</Link></div><div><span className="eyebrow">{t('A digital experience by','Дигитално изживяване от')}</span><a href="https://nrgtrw.com">NRG <ArrowUpRight size={14}/></a><p>{t('Illustrative menu, photography and restaurant concept. No real venue or public bookings.','Примерно меню, фотография и ресторантска концепция. Не се приемат реални резервации.')}</p></div></div></footer>
+  </SmoothScroll>
  </Locale.Provider>
 }
 

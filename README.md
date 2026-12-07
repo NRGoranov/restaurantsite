@@ -16,3 +16,9 @@ npm run dev
 Open http://localhost:3000 and use only synthetic details (e.g. +12025550123). The local booking adapter forwards to the fixed isolated founder endpoint only, never Vercel. It preserves the same idempotency request ID on a retry. Check the manager Inbox and Reservations for the final outcome. Contact remains a non-transmitting concept; production-hosted CRM integration, actual availability, booking status polling and live contact delivery require separately verified interfaces and authorization. No CRM production changes.
 
 Before a release, verify visual responsiveness, bilingual content, keyboard navigation, validation, error/retry states, image rights and accessibility, framework security patches, and authenticated isolated booking-to-Inbox flow.
+
+## Design and motion
+
+The layout, copy and Juniper botanical mark are authored for this demonstration, not copied from an existing restaurant site. Photos are illustrative Unsplash assets; confirm the individual image source and third-party rights before final commercial release. See https://unsplash.com/license.
+
+GSAP 3.15.0 ScrollSmoother and ScrollTrigger are enabled only on desktop fine-pointer devices with no reduced-motion preference. The normal browser scrollbar remains styled and accessible. Touch and reduced-motion users retain native scrolling. Route transitions refresh scroll measurements. Review wheel, keyboard, navigation, focus and mobile behavior before merging. See https://gsap.com/docs/v3/Plugins/ScrollSmoother/.
