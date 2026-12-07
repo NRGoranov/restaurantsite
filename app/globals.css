@@ -16,3 +16,32 @@ html::-webkit-scrollbar-thumb{background:#77816c;border:2px solid #e9e6dc;border
 html::-webkit-scrollbar-thumb:hover{background:#344537}
 @media (forced-colors:active){html{scrollbar-color:auto}}
 #juniper-scroll-content{width:100%;min-height:100vh}
+
+/* Integrated, trackless scroll indicator; native scrolling is the fallback. */
+html.juniper-overlay-scroll{scrollbar-width:none}
+html.juniper-overlay-scroll::-webkit-scrollbar{display:none;width:0;height:0}
+.juniper-scroll-rail{position:fixed;z-index:90;top:8px;bottom:8px;right:3px;width:17px;touch-action:none;cursor:grab;background:transparent;outline-offset:0}
+.juniper-scroll-rail[hidden]{display:none}
+.juniper-scroll-rail:active{cursor:grabbing}
+.juniper-scroll-thumb{position:absolute;top:0;right:4px;width:5px;height:36px;border-radius:20px;background:#72846c;box-shadow:0 0 0 1px rgba(246,243,235,.45);opacity:.85;transition:width .18s,background .18s,opacity .18s;pointer-events:none}
+.juniper-scroll-rail:hover .juniper-scroll-thumb,.juniper-scroll-rail:focus-visible .juniper-scroll-thumb,.juniper-scroll-rail:active .juniper-scroll-thumb{width:7px;background:#344537;opacity:1}
+@keyframes juniper-page-in{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@keyframes juniper-step-in{from{opacity:0;transform:translateX(10px)}to{opacity:1;transform:translateX(0)}}
+@keyframes juniper-step-back{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:translateX(0)}}
+.page-enter{animation:juniper-page-in .32s cubic-bezier(.2,.7,.2,1) both}
+.step-enter{animation:juniper-step-in .25s cubic-bezier(.2,.7,.2,1) both}
+.step-enter.step-back{animation-name:juniper-step-back}
+.progress span{transition:background .22s}
+.topic-list .choice{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-right:15px}
+.auto-hint{font-size:12px;color:var(--muted);text-align:right}
+.permissions{display:grid;gap:14px;margin-top:24px;padding-top:16px;border-top:1px solid var(--line)}
+.permission{display:grid;grid-template-columns:20px 1fr;align-items:start;gap:11px;cursor:pointer}
+.permission input{appearance:auto;width:17px;height:17px;margin-top:3px;accent-color:var(--olive)}
+.permission strong{display:block;font-size:13px;font-weight:600;line-height:1.45}
+.permission small{display:block;font-size:12px;font-weight:400;color:var(--muted);line-height:1.5;margin-top:4px}
+.optional{color:var(--muted);font-size:11px;font-weight:400}
+.notification-summary{border:1px solid var(--line);padding:17px;margin:0 0 22px;display:grid;gap:8px;overflow-wrap:anywhere}
+.notification-summary strong{font-size:15px;font-weight:600}
+.notification-summary p{margin:0;font-size:13px}
+@media(max-width:760px){.nav-links{display:flex;visibility:hidden;opacity:0;pointer-events:none;transform:translateY(-8px);transition:transform .23s cubic-bezier(.2,.7,.2,1),opacity .23s,visibility 0s .23s}.nav-links.open{visibility:visible;opacity:1;pointer-events:auto;transform:translateY(0);transition-delay:0s}.nav-links.open a{animation:juniper-step-in .25s both}.nav-links.open a:nth-child(2){animation-delay:.035s}.nav-links.open a:nth-child(3){animation-delay:.07s}.notification-summary{padding:13px}.auto-hint{max-width:19ch}}
+@media(prefers-reduced-motion:reduce){.page-enter,.step-enter,.nav-links.open a{animation:none!important}.nav-links{transition:none!important}}
