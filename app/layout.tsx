@@ -1,28 +1,11 @@
 import type { Metadata } from 'next'
 import './globals.css'
-import Sidebar from '@/components/layout/Sidebar'
-
+import { SiteShell } from '@/components/juniper/Site'
 export const metadata: Metadata = {
-  title: 'La Belle Cuisine - Fine Dining Restaurant',
-  description: 'Experience exquisite dining with our carefully crafted menu, elegant ambiance, and exceptional service.',
-  keywords: 'restaurant, fine dining, menu, reservations, cuisine',
+  title: {default:'Juniper Kitchen — A table worth gathering around',template:'%s | Juniper Kitchen'},
+  description:'Discover Juniper Kitchen, contemporary seasonal dining, and a thoughtful table reservation experience. An NRG restaurant concept demonstration.',
+  robots:{index:false,follow:false},
 }
-
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode
-}) {
-  return (
-    <html lang="en">
-      <body className="font-sans">
-        <div className="flex min-h-screen">
-          <Sidebar />
-          <main className="flex-1 lg:ml-64 transition-all duration-300">
-            {children}
-          </main>
-        </div>
-      </body>
-    </html>
-  )
+export default function RootLayout({children}:{children:React.ReactNode}) {
+  return <html lang="en"><body><SiteShell>{children}</SiteShell></body></html>
 }

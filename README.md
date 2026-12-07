@@ -1,48 +1,18 @@
-# Restaurant Website
+# Juniper Kitchen — NRG concept site
 
-A modern, responsive restaurant website built with Next.js 14, TypeScript, and Tailwind CSS.
+A fictional restaurant showcase, separate from the NRG CRM. Start with `npm ci`, then `npm run dev` (default port 3000). Build with `npm run build`.
 
-## Features
+The hosted site is a non-indexed demonstration with a sample menu and illustrative Unsplash photographs carried over from the original restaurant project. Reservation and contact forms are progressive, bilingual and do not send or persist information in hosted preview mode. Time choices are preferences, not live availability. No fabricated reviews or confirmations.
 
-- **Modern Design**: Clean, elegant design with smooth animations
-- **Responsive**: Mobile-first design that works on all devices
-- **Multiple Pages**: Home, Menu, Gallery, Reviews, and Reservation
-- **SEO Optimized**: Built with Next.js for optimal SEO
-- **Fast Performance**: Optimized for performance with Next.js
+## Isolated CRM integration
 
-## Pages
+The pushed CRM checkpoint `5e7eaf1` on `handover/commercial-launch-demo-20261205` exposes POST /api/widget/[publicId]/booking, returning 202 and conversationId for accepted queued requests, not confirmation. The founder guide uses 127.0.0.1:3210 and juniper-demo-widget. Start the isolated founder stack first. In a separate PowerShell from this checkout:
 
-1. **Home**: Hero section, features, and specialties
-2. **Menu**: Interactive menu with categories and items
-3. **Gallery**: Image gallery showcasing restaurant ambiance
-4. **Reviews**: Customer reviews and feedback form
-5. **Reservation**: Reservation booking form
-
-## Tech Stack
-
-- Next.js 14 (App Router)
-- TypeScript
-- Tailwind CSS
-- Lucide React (Icons)
-
-## Getting Started
-
-1. Install dependencies:
-```bash
-npm install
-```
-
-2. Run the development server:
-```bash
+```powershell
+$env:NRG_LOCAL_DEMO_BOOKING="true"
 npm run dev
 ```
 
-3. Open [http://localhost:3000](http://localhost:3000) in your browser.
+Open http://localhost:3000 and use only synthetic details (e.g. +12025550123). The local booking adapter forwards to the fixed isolated founder endpoint only, never Vercel. It preserves the same idempotency request ID on a retry. Check the manager Inbox and Reservations for the final outcome. Contact remains a non-transmitting concept; production-hosted CRM integration, actual availability, booking status polling and live contact delivery require separately verified interfaces and authorization. No CRM production changes.
 
-## Deployment
-
-The website is ready for deployment on Vercel, Netlify, or any other hosting platform that supports Next.js.
-
-## License
-
-This project is for demonstration purposes.
+Before a release, verify visual responsiveness, bilingual content, keyboard navigation, validation, error/retry states, image rights and accessibility, framework security patches, and authenticated isolated booking-to-Inbox flow.
